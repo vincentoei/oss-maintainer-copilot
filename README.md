@@ -43,6 +43,13 @@ statements; the server checks its response and adds citation markers before
 display. If the model is unavailable or returns unsupported content, the report
 shows an abstention and retains the cited template-detail reply.
 
+When the default selector has no supported reply statement, the draft keeps its
+technical abstention and adds a labelled maintainer review action. Category-based
+actions require the maintainer to confirm the suggested category first. Specific
+hook follow-ups combine overlapping reproduction requests while keeping both
+citations. See the [issue #67 correction and offline evidence](docs/evaluation/issue-67/correction-report.md)
+for measured improvements and remaining limitations.
+
 ## Run locally
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Python

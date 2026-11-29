@@ -1,0 +1,42 @@
+{
+  "checks_passed": true,
+  "totals": {
+    "control": {
+      "reports": 56,
+      "usefulness": 24,
+      "distribution": {
+        "0": 38,
+        "1": 12,
+        "2": 6
+      },
+      "unsupported_claims": 0,
+      "request_problems": 2
+    },
+    "candidate-v1": {
+      "reports": 56,
+      "usefulness": 48,
+      "distribution": {
+        "0": 16,
+        "1": 32,
+        "2": 8
+      },
+      "unsupported_claims": 0,
+      "request_problems": 0
+    },
+    "candidate-v2": {
+      "reports": 56,
+      "usefulness": 48,
+      "distribution": {
+        "0": 16,
+        "1": 32,
+        "2": 8
+      },
+      "unsupported_claims": 0,
+      "request_problems": 0
+    }
+  },
+  "paired_gains": 24,
+  "paired_losses": 0,
+  "human_review": "missing",
+  "scope": "offline report construction; not live model quality"
+}

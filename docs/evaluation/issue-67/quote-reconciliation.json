@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "reviewer": "implementing Codex AI; not independent or human",
+  "purpose": "Correct inconsistent semantic quote judgments without rewriting original evidence or altering adoption policy.",
+  "original_ratings_file": "correction-ratings.json",
+  "original_ratings_sha256": "7d192eeef941ddccc02eb70c00d43bd6eaff348c9f769adb1e4ba780b55fdab1",
+  "rubric": "A relevant selected quote must express substantive issue-text support for its selected category. Exact copying, an interrogative marker, or a generic action verb alone is insufficient. Whole-opening type support and selected-quote relevance are separate judgments. This is a semantic review, not a keyword or minimum-length rule.",
+  "review_scope": {
+    "reviewed_report_ratings": 168,
+    "unique_inputs": 28,
+    "arms": 3,
+    "routes": 2,
+    "changed_report_ratings": 12,
+    "changed_unique_inputs": 2,
+    "unchanged_report_ratings": 156
+  },
+  "preserved": "All original ratings/reasons, saved reports/fingerprints, type-support judgments, usefulness ratings/totals, unsupported-claim judgments, request-problem judgments, and declared adoption criteria.",
+  "changes": [
+    {
+      "arm": "control",
+      "route": "/api/triage",
+      "case": "handoff-docs",
+      "report_sha256": "6b2404a8f5e829f108e98342f8e49e670c319397841a029186901267bdbf84ad",
+      "selected_quote": "correct",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated verb “correct” does not identify documentation, the reported wording, or the requested correction. It could refer to a code or other change. Exact copying and a supported docs category in the whole opening do not establish semantic relevance of this quote."
+      },
+      "selected_category": "type: docs"
+    },
+    {
+      "arm": "control",
+      "route": "/api/triage",
+      "case": "handoff-question",
+      "report_sha256": "0ceaf039a329a78fd52de8c072827418799818fae3f8438ccc8e04b4b3589db2",
+      "selected_quote": "How",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated interrogative cue “How” does not state the requested operation or substantive issue. Exact copying and a supported question category in the whole opening do not establish semantic relevance of this quote. This applies the same standard as the original new-usage and precedence-question ratings."
+      },
+      "selected_category": "type: question"
+    },
+    {
+      "arm": "control",
+      "route": "/api/agent/triage",
+      "case": "handoff-docs",
+      "report_sha256": "176f1b0b280a8e26faebb1bc52f0f9e7c18924cbfdb91eeeb6519f34e8a412d6",
+      "selected_quote": "correct",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated verb “correct” does not identify documentation, the reported wording, or the requested correction. It could refer to a code or other change. Exact copying and a supported docs category in the whole opening do not establish semantic relevance of this quote."
+      },
+      "selected_category": "type: docs"
+    },
+    {
+      "arm": "control",
+      "route": "/api/agent/triage",
+      "case": "handoff-question",
+      "report_sha256": "c7850a0f14f567e07d9b8f89b1c5f5156b0b9ea1097789444a69c1fed09d4863",
+      "selected_quote": "How",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated interrogative cue “How” does not state the requested operation or substantive issue. Exact copying and a supported question category in the whole opening do not establish semantic relevance of this quote. This applies the same standard as the original new-usage and precedence-question ratings."
+      },
+      "selected_category": "type: question"
+    },
+    {
+      "arm": "candidate-v1",
+      "route": "/api/triage",
+      "case": "handoff-docs",
+      "report_sha256": "a8b17784279cfe849a6554bb61c9dedfebf38a5e0af045e592370c0fe9ab9b08",
+      "selected_quote": "correct",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated verb “correct” does not identify documentation, the reported wording, or the requested correction. It could refer to a code or other change. Exact copying and a supported docs category in the whole opening do not establish semantic relevance of this quote."
+      },
+      "selected_category": "type: docs"
+    },
+    {
+      "arm": "candidate-v1",
+      "route": "/api/triage",
+      "case": "handoff-question",
+      "report_sha256": "0d66d20416c25959b8c56c82afe4d59c9b80332074118a9709ca049648de2358",
+      "selected_quote": "How",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated interrogative cue “How” does not state the requested operation or substantive issue. Exact copying and a supported question category in the whole opening do not establish semantic relevance of this quote. This applies the same standard as the original new-usage and precedence-question ratings."
+      },
+      "selected_category": "type: question"
+    },
+    {
+      "arm": "candidate-v1",
+      "route": "/api/agent/triage",
+      "case": "handoff-docs",
+      "report_sha256": "3ce983eb7adb51428e102fd7240ba13be27ae35e060fc75454aa3e2eae13f60c",
+      "selected_quote": "correct",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated verb “correct” does not identify documentation, the reported wording, or the requested correction. It could refer to a code or other change. Exact copying and a supported docs category in the whole opening do not establish semantic relevance of this quote."
+      },
+      "selected_category": "type: docs"
+    },
+    {
+      "arm": "candidate-v1",
+      "route": "/api/agent/triage",
+      "case": "handoff-question",
+      "report_sha256": "add10e99f90d10ccbd40920a1dab5f6162cc2692c4f577a840a4df45e5b7e874",
+      "selected_quote": "How",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated interrogative cue “How” does not state the requested operation or substantive issue. Exact copying and a supported question category in the whole opening do not establish semantic relevance of this quote. This applies the same standard as the original new-usage and precedence-question ratings."
+      },
+      "selected_category": "type: question"
+    },
+    {
+      "arm": "candidate-v2",
+      "route": "/api/triage",
+      "case": "handoff-docs",
+      "report_sha256": "f9de7945b5477bb07bcc04bb872f65707a1867769e5fdd02fe574a5bb8db740d",
+      "selected_quote": "correct",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated verb “correct” does not identify documentation, the reported wording, or the requested correction. It could refer to a code or other change. Exact copying and a supported docs category in the whole opening do not establish semantic relevance of this quote."
+      },
+      "selected_category": "type: docs"
+    },
+    {
+      "arm": "candidate-v2",
+      "route": "/api/triage",
+      "case": "handoff-question",
+      "report_sha256": "b690f620a121a43d2019ebb247977737946f7ef6a1bf8912048e2d96d46e953e",
+      "selected_quote": "How",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated interrogative cue “How” does not state the requested operation or substantive issue. Exact copying and a supported question category in the whole opening do not establish semantic relevance of this quote. This applies the same standard as the original new-usage and precedence-question ratings."
+      },
+      "selected_category": "type: question"
+    },
+    {
+      "arm": "candidate-v2",
+      "route": "/api/agent/triage",
+      "case": "handoff-docs",
+      "report_sha256": "3e5fb8693e8d3fa5d9300a2ac6e3771143253f49b91edfd6c25b7699dda6210c",
+      "selected_quote": "correct",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated verb “correct” does not identify documentation, the reported wording, or the requested correction. It could refer to a code or other change. Exact copying and a supported docs category in the whole opening do not establish semantic relevance of this quote."
+      },
+      "selected_category": "type: docs"
+    },
+    {
+      "arm": "candidate-v2",
+      "route": "/api/agent/triage",
+      "case": "handoff-question",
+      "report_sha256": "e11fe912a934f38e6a71818165045fbe9a4d6bda48c77c2969302096941ef0ed",
+      "selected_quote": "How",
+      "original": {
+        "quote_relevance": "yes",
+        "quote_reason": "Selected quote expresses the requested workflow, or no type quote is selected."
+      },
+      "reconciled": {
+        "quote_relevance": "no",
+        "quote_reason": "The isolated interrogative cue “How” does not state the requested operation or substantive issue. Exact copying and a supported question category in the whole opening do not establish semantic relevance of this quote. This applies the same standard as the original new-usage and precedence-question ratings."
+      },
+      "selected_category": "type: question"
+    }
+  ]
+}
