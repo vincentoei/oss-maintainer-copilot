@@ -263,6 +263,24 @@ def resolve_target(
     return issue, context
 
 
+def _render_reply_statements(
+    statements: list[model.ReplyStatement],
+    citation_ids: list[str] | tuple[str, ...],
+    combined_ids: tuple[str, str] | None,
+) -> str:
+    statement_by_id = {statement.citation_id: statement for statement in statements}
+    combine = combined_ids is not None and set(combined_ids).issubset(citation_ids)
+    lines = []
+    for citation_id in citation_ids:
+        if combine and combined_ids is not None and citation_id == combined_ids[0]:
+            continue
+        line = f"- {statement_by_id[citation_id].text} [{citation_id}]"
+        if combine and combined_ids is not None and citation_id == combined_ids[1]:
+            line += f" [{combined_ids[0]}]"
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def triage_issue(
     issue: IssueUnderReview,
     source: issue_search.IssueSource | None = None,
@@ -630,6 +648,11 @@ def triage_issue(
                 str(citation_by_id[follow_up_id].source_url),
             )
         )
+    combined_ids = None
+    if follow_up is not None and follow_up.replaces_minimal_example:
+        example_detail = next((d for d in details if d.name == "minimal example"), None)
+        if example_detail is not None:
+            combined_ids = (example_detail.citation_id, follow_up_id)
     client = model_client or model.OpenAICompatibleModel.from_environment()
     drafting = bool(getattr(client, "drafting", False))
     evidence_passages: tuple[EvidencePassage, ...] = ()
@@ -668,6 +691,10 @@ def triage_issue(
     )
     if follow_up is not None:
         reply += f"\n- {follow_up.text} [{follow_up_id}]"
+    if combined_ids is not None:
+        reply = "Thanks for sharing this issue.\n" + _render_reply_statements(
+            reply_statements, model_request.required_reply_ids, combined_ids
+        )
     try:
         client = model_client or model.OpenAICompatibleModel.from_environment()
         with recorder.call(
@@ -707,9 +734,6 @@ def triage_issue(
                     ),
                 )
             )
-        statement_by_id = {
-            statement.citation_id: statement for statement in reply_statements
-        }
         reply = "Thanks for sharing this issue."
         draft = (
             suggestion.draft
@@ -717,14 +741,46 @@ def triage_issue(
             else None
         )
         if suggestion.reply_citation_ids:
-            reply += "\n" + "\n".join(
-                f"- {statement_by_id[citation_id].text} [{citation_id}]"
-                for citation_id in suggestion.reply_citation_ids
+            reply += "\n" + _render_reply_statements(
+                reply_statements, suggestion.reply_citation_ids, combined_ids
             )
         elif draft is None:
             reply += (
                 " I cannot substantiate a specific request from the available evidence."
             )
+            if not drafting:
+                action = (
+                    "establish the requested outcome from the submitted report "
+                    "and identify repository evidence needed to assess it."
+                )
+                if context.profile == "pytest":
+                    if issue_type in {"type: bug", "type: regression"}:
+                        action = (
+                            "attempt to reproduce the reported behavior from the "
+                            "submitted material and compare observed and expected "
+                            "results before recommending a change."
+                        )
+                    elif issue_type == "type: docs":
+                        action = (
+                            "compare the reported wording and requested correction "
+                            "against the repository documentation."
+                        )
+                    elif issue_type == "type: question":
+                        action = (
+                            "check the requested operation against the repository "
+                            "documentation before recommending an approach."
+                        )
+                    if issue_type in {
+                        "type: bug",
+                        "type: regression",
+                        "type: docs",
+                        "type: question",
+                    }:
+                        action = (
+                            "first confirm that the suggested category matches "
+                            "the submitted request. If it does, " + action
+                        )
+                reply += f"\nFor maintainer review: {action}"
             abstentions.append(
                 Abstention(
                     field="draft_reply",

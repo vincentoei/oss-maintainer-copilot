@@ -8,6 +8,7 @@ from dataclasses import dataclass
 class FollowUp:
     text: str
     passage: str
+    replaces_minimal_example: bool = False
 
 
 def supported_follow_up(body: str) -> FollowUp | None:
@@ -106,5 +107,6 @@ def supported_follow_up(body: str) -> FollowUp | None:
             "Compare that with the working example to isolate what prevents "
             "the hook from running.",
             working.group(0),
+            replaces_minimal_example=True,
         )
     return None
