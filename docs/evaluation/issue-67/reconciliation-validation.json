@@ -1,0 +1,14 @@
+{
+  "baseline": "passed",
+  "original_adoption_checks": "unchanged",
+  "fault_checks": {
+    "wrong_original_checksum": "rejected",
+    "duplicate_change": "rejected",
+    "non_quote_field": "rejected",
+    "wrong_report_fingerprint": "rejected",
+    "contradictory_how_rating": "rejected"
+  },
+  "changed_ratings": 12,
+  "unchanged_ratings": 156,
+  "model_calls": 0
+}

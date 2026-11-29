@@ -63,6 +63,15 @@ Unsupported types and thin cue quotes remain failures. The synthetic hook improv
 from 1 to 2 because overlapping requests are removed; the historical #63 hook
 rating remains separately attributed and untouched.
 
+The original ratings file is preserved byte-for-byte. For current quote judgments,
+apply the [explicit reconciliation](quote-reconciliation.json), documented in
+[the reconciliation note](quote-reconciliation.md). It corrects twelve repeated
+judgments for the isolated cues “How” and “correct” from relevant to irrelevant
+(two inputs across three arms and two APIs). Type support, usefulness, unsupported
+claims, request-problem judgments and all reported adoption totals remain unchanged.
+The verifier applies only those quote-field corrections and checks their linkage
+to the original ratings and actual reports.
+
 | Judgment | Control | Revised correction |
 | --- | ---: | ---: |
 | Valid reports | 56/56 | 56/56 |
